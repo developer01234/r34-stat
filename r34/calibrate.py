@@ -25,12 +25,15 @@ def main():
         chunk = rows[i:i + step]
         raw.append((chunk[len(chunk) // 2][0], min(r[1] for r in chunk)))
 
-    clean = []
-    low = float("inf")
-    for pid, ts in reversed(raw):
-        low = min(low, ts)
-        clean.append([pid, float(low)])
-    clean.reverse()
+    blocks = [[pid, float(ts), 1] for pid, ts in raw]
+    out = []
+    for b in blocks:
+        out.append(b)
+        while len(out) > 1 and out[-2][1] / out[-2][2] > out[-1][1] / out[-1][2]:
+            t2, n2 = out.pop()[1:]
+            out[-1][1] += t2
+            out[-1][2] += n2
+    clean = [[b[0], b[1] / b[2]] for b in out]
 
     clean.insert(0, [float(a.id_min), clean[0][1]])
     assert all(x[1] <= y[1] for x, y in zip(clean, clean[1:]))

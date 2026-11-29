@@ -40,17 +40,26 @@ CREATE INDEX IF NOT EXISTS posts_change ON posts(change_ts);
 """
 
 TYPE_MAP = {"tag": "general"}
-_lock, _last = asyncio.Lock(), 0.0
+_bucket = None
+_sem = None
 
+class Bucket:
+    def __init__(self, rps):
+        self.rate = max(0.1, rps)
+        self.tokens = self.rate
+        self.ts = time.monotonic()
+        self.lock = asyncio.Lock()
 
-async def throttle():
-    global _last
-    async with _lock:
-        wait = _last + 1 / RPS - time.monotonic()
-        if wait > 0:
-            await asyncio.sleep(wait)
-        _last = time.monotonic()
-
+    async def take(self):
+        async with self.lock:
+            while True:
+                now = time.monotonic()
+                self.tokens = min(self.rate, self.tokens + (now - self.ts) * self.rate)
+                self.ts = now
+                if self.tokens >= 1:
+                    self.tokens -= 1
+                    return
+                await asyncio.sleep((1 - self.tokens) / self.rate)
 
 def normalize(data):
     if data in ("", None):
@@ -77,22 +86,23 @@ async def fetch(client, tags, limit=1000, retries=6):
               "limit": limit, "tags": tags, "fields": "tag_info",
               "user_id": USER_ID, "api_key": API_KEY}
     for attempt in range(retries):
-        await throttle()
-        try:
-            r = await client.get(API, params=params)
-            if r.status_code in (429, 502, 503, 504):
-                raise httpx.HTTPStatusError("busy", request=r.request, response=r)
-            r.raise_for_status()
-            body = r.text.strip()
-            if not body:
-                raise RuntimeError("empty body")
-            if "API limited" in body:
-                raise RuntimeError("API limited due to abuse")
-            return normalize(json.loads(body))
-        except (httpx.HTTPError, json.JSONDecodeError, RuntimeError) as e:
-            if attempt == retries - 1:
-                raise
-            await asyncio.sleep(min(60, 2 ** (attempt + 1)))
+        async with _sem:
+            await _bucket.take()
+            try:
+                r = await client.get(API, params=params)
+                if r.status_code in (429, 502, 503, 504):
+                    raise httpx.HTTPStatusError("busy", request=r.request, response=r)
+                r.raise_for_status()
+                body = r.text.strip()
+                if not body:
+                    raise RuntimeError("empty body")
+                if "API limited" in body:
+                    raise RuntimeError("API limited due to abuse")
+                return normalize(json.loads(body))
+            except (httpx.HTTPError, json.JSONDecodeError, RuntimeError) as e:
+                if attempt == retries - 1:
+                    raise
+                await asyncio.sleep(min(60, 2 ** (attempt + 1)))
 
 def save(con, posts, lo, hi):
     con.executemany(
@@ -161,17 +171,24 @@ async def sample(client, con, n, width, seed=34, id_min=1, id_max=None):
                 print(f"retry {lo} снова FAIL {type(e).__name__}: {e}", flush=True)
 
 async def main():
+    global _bucket, _sem
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["sample", "full"], default="sample")
     ap.add_argument("--samples", type=int, default=1500)
     ap.add_argument("--width", type=int, default=100)
     ap.add_argument("--seed", type=int, default=34)
-    ap.add_argument("--reset", action="store_true")
     ap.add_argument("--id-min", type=int, default=1)
     ap.add_argument("--id-max", type=int, default=None)
+    ap.add_argument("--concurrency", type=int, default=3)
+    ap.add_argument("--reset", action="store_true")
     a = ap.parse_args()
 
+    _bucket = Bucket(RPS)
+    _sem = asyncio.Semaphore(a.concurrency)
+
     con = sqlite3.connect(DB)
+    con.execute("PRAGMA journal_mode=WAL")
+    con.execute("PRAGMA synchronous=NORMAL")
     con.executescript(SCHEMA)
     if a.reset:
         con.executescript("DELETE FROM posts; DELETE FROM windows; DELETE FROM meta;")

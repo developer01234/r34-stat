@@ -1,38 +1,14 @@
 from __future__ import annotations
-import argparse, bisect, json, math, sqlite3
+import argparse, json, math, sqlite3
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
 from pathlib import Path
 
-NOISE = {"tagme", "1girl", "1girls", "1boy", "solo", "absurd_res",
-         "commentary", "english_commentary", "artist_name","signature",
-         "watermark"}
+from aliasing import load_raw, resolve
+from curve import Curve
 
-AI_TAGS = {"ai_generated", "ai-generated", "ai_art", "ai-created", "ai_assisted"}
-
+AI_TAG = "ai_generated"
 ALL_TYPES = "general,copyright,character,artist,metadata"
 
-
-class Curve:
-    def __init__(self, pts):
-        self.x = [p[0] for p in pts]
-        self.y = [p[1] for p in pts]
-
-    def year(self, post_id):
-        i = bisect.bisect_left(self.x, post_id)
-        if i == 0:
-            ts = self.y[0]
-        elif i >= len(self.x):
-            ts = self.y[-1]
-        else:
-            x0, x1, y0, y1 = self.x[i-1], self.x[i], self.y[i-1], self.y[i]
-            ts = y0 + (y1 - y0) * (post_id - x0) / max(1, x1 - x0)
-        return datetime.fromtimestamp(ts, timezone.utc).year
-
-def load_aliases(path):
-    return {p["old"]: p["new"] for p in
-            json.loads(Path(path).read_text(encoding="utf-8"))
-            if p["old"] != p["new"]}
 
 def main():
     ap = argparse.ArgumentParser()
@@ -46,38 +22,27 @@ def main():
     ap.add_argument("--max-jump", type=float, default=8.0)
     ap.add_argument("--sort", choices=["total", "trend", "ai"], default="total")
     ap.add_argument("--top", type=int, default=300)
+    ap.add_argument("--top-type", default="")
     ap.add_argument("--flat", action="store_true")
-    ap.add_argument("--aliases", nargs="+", default=[])
-    ap.add_argument("--out", default="data.json")
     ap.add_argument("--allow", default="")
-    ap.add_argument("--top-type", default="", help="например metadata=100,general=500")
+    ap.add_argument("--aliases", nargs="+", default=[])
+    ap.add_argument("--noise", default="noise.json")
+    ap.add_argument("--out", default="data.json")
     a = ap.parse_args()
 
     keep = set(x for x in a.types.split(",") if x)
-
+    ratings = set(a.ratings.split(","))
+    allow = set(x for x in a.allow.split(",") if x)
     tops = {}
     for part in a.top_type.split(","):
         if "=" in part:
             k, v = part.split("=", 1)
             tops[k.strip()] = int(v)
+    noise = set(json.loads(Path(a.noise).read_text(encoding="utf-8"))) \
+        if Path(a.noise).exists() else set()
+    print(f"types={sorted(keep)}, noise={len(noise)}")
 
-    ratings = set(a.ratings.split(","))
-    allow = set(x for x in a.allow.split(",") if x)
-    print(f"types={sorted(keep)}")
-
-    raw = {}
-    for path in a.aliases:
-        if Path(path).exists():
-            raw.update(load_aliases(path))
-
-    def final(t):
-        seen = set()
-        while t in raw and t not in seen:
-            seen.add(t)
-            t = raw[t]
-        return t
-
-    amap = {k: final(k) for k in raw}
+    amap = resolve(load_raw(a.aliases)) if a.aliases else {}
     if amap:
         print(f"алиасов: {len(amap)}")
 
@@ -89,18 +54,17 @@ def main():
     ai_counts = defaultdict(Counter)
 
     for pid, tags, ti, rating in con.execute(
-            "SELECT id, tags, tag_info, rating FROM posts WHERE id >= 120000"):
+            "SELECT id, tags, tag_info, rating FROM posts"):
         if rating not in ratings:
             continue
         y = curve.year(pid)
         per_year[y] += 1
-        tag_list = tags.split()
-        is_ai = any(t in AI_TAGS for t in tag_list)
+        is_ai = AI_TAG in tags
         if is_ai:
             ai_by_year[y] += 1
         info = json.loads(ti or "{}")
         seen = set()
-        for tok in tag_list:
+        for tok in tags.split():
             typ, g = info.get(tok, ["general", 0])
             r = amap.get(tok, tok)
             if r in seen:
@@ -121,6 +85,8 @@ def main():
     for t, (typ, g) in meta.items():
         if typ not in keep or (g > a.max_global and t not in allow):
             continue
+        if t in noise and t not in allow:
+            continue
         rare = typ in ("artist", "character")
         floor = a.min_total_rare if rare else a.min_total
         need_years = a.min_years_rare if rare else a.min_years
@@ -134,21 +100,19 @@ def main():
         nz = [i for i, y in enumerate(years) if counts[y][t]]
         i0, i1 = nz[0], nz[-1]
         bi = i0
-        while bi < i1 and mean([sh[years[i]] for i in range(bi, min(bi + 3, len(years)))]) < 0.001:
+        while bi < i1 and mean([sh[years[i]]
+                               for i in range(bi, min(bi + 3, len(years)))]) < 0.001:
             bi += 1
         w_first = range(bi, min(bi + 3, len(years)))
         w_last = range(max(i1 - 2, 0), i1 + 1)
         p_first = mean([sh[years[i]] for i in w_first])
         p_last = mean([sh[years[i]] for i in w_last])
         n_last = mean([per_year[years[i]] for i in w_last]) or 1
-
         trend = (p_last + 1e-6) / (p_first + 1e-6)
         margin = 1.96 * math.sqrt(max(p_last * (1 - p_last), 0) / n_last)
-
         ai_share = sum(ai_counts[y][t] for y in years) / total if total else 0.0
         rows.append({"tag": t, "type": typ, "total": total, "jump": round(jump, 1),
-                     "trend": round(min(trend, 9999.0), 2),
-                     "margin": round(margin, 5),
+                     "trend": round(min(trend, 9999.0), 2), "margin": round(margin, 5),
                      "ai": round(ai_share, 4),
                      "shares": {str(y): round(v, 6) for y, v in sh.items()}})
 

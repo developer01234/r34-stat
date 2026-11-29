@@ -67,6 +67,7 @@ def page(t, d, years, rel, base, slugs):
     vals = [t["shares"].get(y, 0) * 100 for y in years]
     peak = max(vals)
     peak_y = years[vals.index(peak)]
+    m = "<0.1" if t["margin"] * 100 < 0.1 else f"{t['margin'] * 100:.1f}"
     cur = vals[-1]
     dyears = [f"≤{years[0]}"] + [str(y) for y in years[1:]]
     color = TINT.get(t["type"], TINT["general"])
@@ -116,7 +117,7 @@ def page(t, d, years, rel, base, slugs):
 <rect width="120" height="7" fill="#222"/>
 <rect width="{t['ai'] * 120:.0f}" height="7" fill="#888"/>
 </svg> &nbsp;
-<span class="k" data-i18n="pm">±</span>: {(t['margin'] * 100):.1f}</p>
+<span class="k" data-i18n="pm">±</span>: {m}</p>
 <table><tr><th data-i18n="year">year</th><th>%</th><th>n</th></tr>{rows}</table>
 <p><span class="k" data-i18n="related">related</span>:</p>
 {blocks}

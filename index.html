@@ -87,11 +87,11 @@ function render(){
   const peak=Math.max(1e-9,...shown.flatMap(x=>Object.values(x.shares)));
   const h=[`<tr><th class="t">${t('n_posts').replace('n ','')}</th>`
     +DATA.years.map(y=>`<th>${y}</th>`).join('')
-    +`<th>${t('trend')}</th><th>${t('pm')}</th><th>${t('jump')}</th></tr>`];
+    +`<th>${t('trend')}</th><th>${t('jump')}</th></tr>`];
   h.push(`<tr class="nrow"><td class="t">${t('n_posts')}</td>`
-    +DATA.years.map(y=>`<td>${DATA.n[y]||0}</td>`).join('')+'<td></td><td></td><td></td></tr>');
+	+DATA.years.map(y=>`<td>${DATA.n[y]||0}</td>`).join('')+'<td></td><td></td></tr>');
   h.push(`<tr class="nrow"><td class="t">${t('ai')}</td>`
-    +DATA.years.map(y=>`<td>${((DATA.ai[y]||0)*100).toFixed(0)}</td>`).join('')+'<td></td><td></td><td></td></tr>');
+    +DATA.years.map(y=>`<td>${((DATA.ai[y]||0)*100).toFixed(0)}</td>`).join('')+'<td></td><td></td></tr>');
   for(const tg of shown){
     const rgb=(TINT[tg.type]||TINT.general).join(',');
     const cls=tg.trend>1.15?'pos':tg.trend<0.85?'neg':'';
@@ -101,7 +101,7 @@ function render(){
         const a=Math.pow(Math.min(1,v/peak),0.45).toFixed(3);
         return `<td style="background:rgba(${rgb},${a})" title="${y}: ${(v*100).toFixed(2)}%">${v?(v*100).toFixed(2):''}</td>`;
       }).join('')
-      +`<td class="${cls}">${fmtT(tg.trend)}×</td><td class="mrg">${(tg.margin*100).toFixed(1)}</td><td class="jump">${tg.jump}×</td></tr>`);
+      +`<td class="${cls}">${tg.trend}×</td><td class="jump">${tg.jump}×</td></tr>`);
   }
   document.getElementById('tbl').innerHTML=h.join('');
   const more=document.getElementById('more');
