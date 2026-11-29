@@ -1,14 +1,7 @@
 .env
 r34.db
 raw/
-__pycache__/
-data-all.json
-data-copyright.json
 harvest.log
-*.log
-*.bak
-demojibake.py
-fix.py
-fix2.py
-probe.py
-i18n.js.bak
+data-copyright.json
+data-all.json
+__pycache__/

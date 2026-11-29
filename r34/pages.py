@@ -238,11 +238,69 @@ so it understates the real figure.</p>
 Data belongs to rule34.xxx and to uploaders. Unofficial project.</p>
 </body></html>"""
 
+def ai_page(d, years, base, slugs):
+    ai = [d["ai"].get(y, 0) * 100 for y in years]
+    dy = [f"≤{years[0]}"] + [str(y) for y in years[1:]]
+    mx = max(ai) or 1
+    w, h, pad = 700, 190, 18
+    bw = (w - 2 * pad) / len(years)
+    bars = "".join(
+        f'<rect x="{pad + i * bw + 1:.1f}" '
+        f'y="{h - pad - (v / mx) * (h - 2 * pad):.1f}" '
+        f'width="{bw - 2:.1f}" height="{max(0.5, (v / mx) * (h - 2 * pad)):.1f}" '
+        f'fill="#e0b23a"/>'
+        f'<text x="{pad + i * bw + bw / 2:.0f}" y="{h - 4}" fill="#666" '
+        f'font-size="9" text-anchor="middle">{dy[i]}</text>'
+        for i, v in enumerate(ai))
+
+    arts = sorted([t for t in d["tags"] if t["type"] == "artist" and t["total"] >= 200],
+                  key=lambda r: -r["ai"])[:40]
+    gens = sorted([t for t in d["tags"] if t["type"] == "general" and t["total"] >= 1000],
+                  key=lambda r: -r["ai"])[:30]
+
+    def rows(items):
+        return "".join(
+            f'<tr><td><a href="../tag/{slugs.get(t["tag"], slug(t["tag"]))}.html">'
+            f'{html_escape(t["tag"])}</a></td>'
+            f'<td>{(t["ai"] * 100):.0f}%</td><td>{t["total"]}</td></tr>'
+            for t in items)
+
+    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-generated share on rule34 by year — r34 tag trends</title>
+<meta name="description" content="Share of rule34 posts tagged ai_generated, by year, plus the artists and tags with the highest AI share.">
+<link rel="canonical" href="{base}/ai/">
+<script src="../i18n.js"></script>
+<style>
+ body{{background:#111;color:#ddd;font:14px system-ui;padding:24px;max-width:760px}}
+ a{{color:#6aa8e8}} h1{{font-size:22px}} h2{{font-size:16px;margin-top:28px}}
+ table{{border-collapse:collapse;margin-top:10px}}
+ td,th{{padding:2px 12px;text-align:left;font-weight:400;border-bottom:1px solid #222}}
+ .k{{color:#888}}
+</style></head><body>
+<p><a href="../" data-i18n="dash">← dashboard</a></p>
+<h1>AI-generated share</h1>
+<p>Posts carrying the <code>ai_generated</code> tag, as a share of all posts that year.
+Latest: <b>{ai[-1]:.0f}%</b>. Tagging is manual, so the real figure is higher.</p>
+<svg viewBox="0 0 {w} {h}" width="100%">{bars}</svg>
+
+<h2>Artists by AI share</h2>
+<p class="k">only artists with 200+ posts</p>
+<table><tr><th>artist</th><th>AI</th><th>posts</th></tr>{rows(arts)}</table>
+
+<h2>Tags most associated with AI</h2>
+<p class="k">general tags with 1000+ posts</p>
+<table><tr><th>tag</th><th>AI</th><th>posts</th></tr>{rows(gens)}</table>
+
+<p class="k">AI share = posts with this tag that also carry <code>ai_generated</code>.
+An artist at 90% works almost exclusively with generators; at 5% they are hand-drawing.</p>
+</body></html>"""
+
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default="https://developer01234.github.io/r34-stat")
-    ap.add_argument("--limit", type=int, default=300)
+    ap.add_argument("--limit", type=int, default=2000)
     ap.add_argument("--related", type=int, default=6)
     ap.add_argument("--data", default="data.json")
     ap.add_argument("--out", default="tag")
@@ -308,6 +366,10 @@ a{{color:#6aa8e8}} .k{{color:#777;font-size:11px}} li{{margin:3px 0}}</style>
                             "only tags with 300+ posts and a margin under 5 pp"),
             encoding="utf-8")
 
+    ai_dir = Path("ai")
+    ai_dir.mkdir(parents=True, exist_ok=True)
+    (ai_dir / "index.html").write_text(ai_page(d, years, a.base, slugs), encoding="utf-8")
+
     (Path("method.html")).write_text(method(d, years, a.base), encoding="utf-8")
 
     bad = Path("badge")
@@ -342,7 +404,7 @@ a{{color:#6aa8e8}} .k{{color:#777;font-size:11px}} li{{margin:3px 0}}</style>
 
     urls = [f"{a.base}/", f"{a.base}/method.html", f"{a.base}/compare.html"]
     for name in ["tag", "badge", "artist", "character", "copyright",
-                 "general", "metadata", "rising", "falling"]:
+                 "general", "metadata", "rising", "falling", "ai"]:
         p = Path(name)
         if p.is_dir():
             urls += [f"{a.base}/{name}/{x.name}" for x in sorted(p.glob("*.html"))]

@@ -50,9 +50,17 @@ def main():
     ap.add_argument("--aliases", nargs="+", default=[])
     ap.add_argument("--out", default="data.json")
     ap.add_argument("--allow", default="")
+    ap.add_argument("--top-type", default="", help="например metadata=100,general=500")
     a = ap.parse_args()
 
     keep = set(x for x in a.types.split(",") if x)
+
+    tops = {}
+    for part in a.top_type.split(","):
+        if "=" in part:
+            k, v = part.split("=", 1)
+            tops[k.strip()] = int(v)
+
     ratings = set(a.ratings.split(","))
     allow = set(x for x in a.allow.split(",") if x)
     print(f"types={sorted(keep)}")
@@ -157,8 +165,9 @@ def main():
         for typ in sorted(keep):
             sub = [r for r in rows if r["type"] == typ]
             sub.sort(key=keys[a.sort])
-            print(f"  {typ}: {len(sub)} после фильтров")
-            picked += sub[:a.top]
+            lim = tops.get(typ, a.top)
+            print(f"  {typ}: {len(sub)} после фильтров, берём {min(lim, len(sub))}")
+            picked += sub[:lim]
         rows = sorted(picked, key=lambda r: -r["total"])
 
     Path(a.out).write_text(json.dumps(
