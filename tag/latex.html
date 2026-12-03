@@ -12,27 +12,46 @@
  td,th{padding:2px 10px;text-align:left;font-weight:400;border-bottom:1px solid #222}
  .k{color:#888} footer{color:#777;font-size:12px;margin-top:28px;line-height:1.6}
  button{background:#1b1b1b;color:#ddd;border:1px solid #444;padding:2px 6px}
+ svg{cursor:crosshair}
 </style></head><body>
 <p><a href="../" data-i18n="dash">← dashboard</a>
  <a href="./" data-i18n="back">← all tags</a>
  <button onclick="setLang(localStorage.lang==='en'?'ru':'en')">EN / RU</button></p>
 <h1>latex</h1>
 <p class="type"><span data-i18n="type">type</span>: general</p>
-<svg viewBox="0 0 700 150" width="100%" style="max-width:700px"><polyline points="14.0,113.4 56.0,97.7 98.0,105.7 140.0,114.2 182.0,78.4 224.0,101.5 266.0,103.7 308.0,95.0 350.0,77.4 392.0,66.2 434.0,63.7 476.0,70.5 518.0,43.4 560.0,29.5 602.0,14.0 644.0,17.9 686.0,21.5" fill="none" stroke="#6aa8e8" stroke-width="2"/><circle cx="602.0" cy="14.0" r="3" fill="#fff"/><text x="14" y="148" fill="#666" font-size="10" text-anchor="middle">≤2010</text><text x="350" y="148" fill="#666" font-size="10" text-anchor="middle">2018</text><text x="686" y="148" fill="#666" font-size="10" text-anchor="middle">2026</text></svg>
+<svg id="sp" data-vals='[0.33, 0.325, 0.257, 0.186, 0.489, 0.293, 0.274, 0.348, 0.498, 0.593, 0.615, 0.557, 0.787, 0.905, 1.037, 1.004, 0.973]' data-years='["\u22642010", "2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"]' viewBox="0 0 700 150" width="100%" style="max-width:700px"><line id="vl" x1="0" y1="0" x2="0" y2="150" stroke="#555" stroke-dasharray="3 3" style="display:none"/><polyline points="14.0,97.2 56.0,97.7 98.0,105.7 140.0,114.2 182.0,78.4 224.0,101.5 266.0,103.7 308.0,95.0 350.0,77.4 392.0,66.2 434.0,63.7 476.0,70.5 518.0,43.4 560.0,29.5 602.0,14.0 644.0,17.9 686.0,21.5" fill="none" stroke="#6aa8e8" stroke-width="2"/><circle cx="602.0" cy="14.0" r="3" fill="#fff"/><text x="14" y="148" fill="#666" font-size="10" text-anchor="middle">≤2010</text><text x="350" y="148" fill="#666" font-size="10" text-anchor="middle">2018</text><text x="686" y="148" fill="#666" font-size="10" text-anchor="middle">2026</text></svg>
+<p class="k" id="rd"> </p>
 <p><span class="k" data-i18n="peak">peak</span>: 1.04% 2024 &nbsp;
 <span class="k" data-i18n="now">now</span>: 0.97% &nbsp;
-<span class="k" data-i18n="trend">trend</span>: 3.9× &nbsp;
-<span class="k" data-i18n="aish">AI</span>: 26.9%
+<span class="k" data-i18n="trend">trend</span>: 3.3× &nbsp;
+<span class="k" data-i18n="aish">AI</span>: 26.6%
 <svg width="120" height="7" style="vertical-align:middle">
 <rect width="120" height="7" fill="#222"/>
 <rect width="32" height="7" fill="#888"/>
 </svg> &nbsp;
 <span class="k" data-i18n="pm">±</span>: <0.1</p>
-<table><tr><th data-i18n="year">year</th><th>%</th><th>n</th></tr><tr><td>≤2010</td><td>0.19%</td><td>0</td></tr><tr><td>2011</td><td>0.33%</td><td>118665</td></tr><tr><td>2012</td><td>0.26%</td><td>88628</td></tr><tr><td>2013</td><td>0.19%</td><td>93682</td></tr><tr><td>2014</td><td>0.49%</td><td>66604</td></tr><tr><td>2015</td><td>0.29%</td><td>84536</td></tr><tr><td>2016</td><td>0.27%</td><td>118463</td></tr><tr><td>2017</td><td>0.35%</td><td>83243</td></tr><tr><td>2018</td><td>0.50%</td><td>111445</td></tr><tr><td>2019</td><td>0.59%</td><td>138651</td></tr><tr><td>2020</td><td>0.61%</td><td>210512</td></tr><tr><td>2021</td><td>0.56%</td><td>285209</td></tr><tr><td>2022</td><td>0.79%</td><td>312437</td></tr><tr><td>2023</td><td>0.91%</td><td>396543</td></tr><tr><td>2024</td><td>1.04%</td><td>505354</td></tr><tr><td>2025</td><td>1.00%</td><td>711327</td></tr><tr><td>2026</td><td>0.97%</td><td>670250</td></tr></table>
+<table><tr><th data-i18n="year">year</th><th>%</th><th>n</th></tr><tr><td>≤2010</td><td>0.33%</td><td>181097</td></tr><tr><td>2011</td><td>0.33%</td><td>118665</td></tr><tr><td>2012</td><td>0.26%</td><td>88628</td></tr><tr><td>2013</td><td>0.19%</td><td>93682</td></tr><tr><td>2014</td><td>0.49%</td><td>66604</td></tr><tr><td>2015</td><td>0.29%</td><td>84536</td></tr><tr><td>2016</td><td>0.27%</td><td>118463</td></tr><tr><td>2017</td><td>0.35%</td><td>83243</td></tr><tr><td>2018</td><td>0.50%</td><td>111445</td></tr><tr><td>2019</td><td>0.59%</td><td>138651</td></tr><tr><td>2020</td><td>0.61%</td><td>210512</td></tr><tr><td>2021</td><td>0.56%</td><td>285209</td></tr><tr><td>2022</td><td>0.79%</td><td>312437</td></tr><tr><td>2023</td><td>0.91%</td><td>396543</td></tr><tr><td>2024</td><td>1.04%</td><td>505354</td></tr><tr><td>2025</td><td>1.00%</td><td>711327</td></tr><tr><td>2026</td><td>0.97%</td><td>670250</td></tr></table>
 <p><span class="k" data-i18n="related">related</span>:</p>
-<p><span class="k">similar</span>: <a href="pov_eye_contact.html">pov_eye_contact</a> <a href="milf.html">milf</a> <a href="big_areola.html">big_areola</a> <a href="big_nipples.html">big_nipples</a> <a href="gigantic_breasts.html">gigantic_breasts</a> <a href="demon_horns.html">demon_horns</a></p><p><span class="k">related meta</span>: <a href="commission.html">commission</a> <a href="2d_animation.html">2d_animation</a> <a href="onomatopoeia.html">onomatopoeia</a> <a href="twitter_username.html">twitter_username</a></p><p><span class="k">franchises</span>: <a href="fortnite.html">fortnite</a> <a href="brawl_stars.html">brawl_stars</a> <a href="the_road_to_el_dorado.html">the_road_to_el_dorado</a> <a href="twitter.html">twitter</a></p><p><span class="k">characters</span>: <a href="roblox_avatar.html">roblox_avatar</a> <a href="chel.html">chel</a> <a href="background_character.html">background_character</a> <a href="kamado_nezuko.html">kamado_nezuko</a></p><p><span class="k">artists</span>: <a href="momiji_artist.html">momiji_(artist)</a> <a href="hagiwara_studio.html">hagiwara_studio</a> <a href="living_doll.html">living_doll</a> <a href="hentaudio.html">hentaudio</a></p><p><a href="../general/index.html">all similar</a></p>
+<p><span class="k">similar</span>: <a href="pov_eye_contact.html">pov_eye_contact</a> <a href="fishnets.html">fishnets</a> <a href="big_areola.html">big_areola</a> <a href="smiling.html">smiling</a> <a href="gigantic_breasts.html">gigantic_breasts</a> <a href="hyper_ass.html">hyper_ass</a></p><p><span class="k">characters</span>: <a href="roblox_avatar.html">roblox_avatar</a> <a href="chel.html">chel</a> <a href="kamado_nezuko.html">kamado_nezuko</a> <a href="robloxian.html">robloxian</a></p><p><span class="k">related meta</span>: <a href="commission.html">commission</a> <a href="background.html">background</a> <a href="onomatopoeia.html">onomatopoeia</a> <a href="2d_animation.html">2d_animation</a></p><p><span class="k">franchises</span>: <a href="fortnite.html">fortnite</a> <a href="brawl_stars.html">brawl_stars</a> <a href="the_road_to_el_dorado.html">the_road_to_el_dorado</a> <a href="kaguya_sama_love_is_war.html">kaguya-sama:_love_is_war</a></p><p><span class="k">artists</span>: <a href="momiji_artist.html">momiji_(artist)</a> <a href="hagiwara_studio.html">hagiwara_studio</a> <a href="living_doll.html">living_doll</a> <a href="vertiloart.html">vertiloart</a></p><p><a href="../general/index.html">all similar</a></p>
 <p><span class="k" data-i18n="badge">badge</span>:
 <code>&lt;img src="https://developer01234.github.io/r34-stat/badge/latex.svg"&gt;</code></p>
 <p class="k" data-i18n="ainote">AI share</p>
 <footer data-i18n="foot"> </footer>
+<script>
+const sp=document.getElementById('sp'), rd=document.getElementById('rd'),
+      vl=document.getElementById('vl');
+if(sp){
+  const v=JSON.parse(sp.dataset.vals), yr=JSON.parse(sp.dataset.years);
+  const pad=14, w=700, step=(w-2*pad)/Math.max(1,v.length-1);
+  sp.addEventListener('mousemove',e=>{
+    const r=sp.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width*w;
+    const i=Math.max(0,Math.min(v.length-1,Math.round((x-pad)/step)));
+    vl.setAttribute('x1',pad+i*step); vl.setAttribute('x2',pad+i*step);
+    vl.style.display='block';
+    rd.textContent=`${yr[i]}: ${v[i].toFixed(2)}%`;
+  });
+  sp.addEventListener('mouseleave',()=>{vl.style.display='none';rd.textContent=' ';});
+}
+</script>
 </body></html>

@@ -16,28 +16,31 @@
  <button onclick="setLang(localStorage.lang==='en'?'ru':'en')">EN / RU</button></p>
 <h1>Methodology</h1>
 <p>This project measures what share of posts in each year carried a given tag.
-Sample: <b>4137812</b> posts, 2010–2026.</p>
+Sample: <b>4176646</b> posts, 2010–2026.</p>
 
 <h2>Where the year comes from</h2>
 <p>The rule34.xxx API exposes no upload date. The only timestamp in a post object is
 <code>change</code>, the time of the last edit, and it is always greater than or equal
 to the upload time. Posts are sorted by ID and IDs grow monotonically, so the year is
-reconstructed from the ID: ID windows are matched against the minimum <code>change</code>
-in the window, the series is smoothed monotonically (pool-adjacent-violators), and each
-post is then assigned to a year by interpolation.</p>
+reconstructed from the ID: ID chunks are matched against the minimum <code>change</code>
+in the chunk, and the series is smoothed monotonically (pool-adjacent-violators).</p>
 <p>This is an <b>estimate</b>. Retagging old posts drags it forward, and at year
 boundaries the error can reach several months.</p>
+<p>Everything before 2011 is a single bucket marked ≤. Below roughly ID 120 000 the
+date cannot be resolved: the oldest posts were mass-retagged, so their
+<code>change</code> timestamps sit years after upload. Treat the first column as one
+baseline, not as a year to compare with its neighbours.</p>
 
 <h2>Sampling</h2>
 <p>ID windows are drawn at random across the whole range rather than walked in order,
 to avoid bias towards recent uploads. Sample size per year:</p>
-<table><tr><th>year</th><th>posts</th></tr><tr><td>2010</td><td>142263</td></tr><tr><td>2011</td><td>118665</td></tr><tr><td>2012</td><td>88628</td></tr><tr><td>2013</td><td>93682</td></tr><tr><td>2014</td><td>66604</td></tr><tr><td>2015</td><td>84536</td></tr><tr><td>2016</td><td>118463</td></tr><tr><td>2017</td><td>83243</td></tr><tr><td>2018</td><td>111445</td></tr><tr><td>2019</td><td>138651</td></tr><tr><td>2020</td><td>210512</td></tr><tr><td>2021</td><td>285209</td></tr><tr><td>2022</td><td>312437</td></tr><tr><td>2023</td><td>396543</td></tr><tr><td>2024</td><td>505354</td></tr><tr><td>2025</td><td>711327</td></tr><tr><td>2026</td><td>670250</td></tr></table>
+<table><tr><th>year</th><th>posts</th></tr><tr><td>2010</td><td>181097</td></tr><tr><td>2011</td><td>118665</td></tr><tr><td>2012</td><td>88628</td></tr><tr><td>2013</td><td>93682</td></tr><tr><td>2014</td><td>66604</td></tr><tr><td>2015</td><td>84536</td></tr><tr><td>2016</td><td>118463</td></tr><tr><td>2017</td><td>83243</td></tr><tr><td>2018</td><td>111445</td></tr><tr><td>2019</td><td>138651</td></tr><tr><td>2020</td><td>210512</td></tr><tr><td>2021</td><td>285209</td></tr><tr><td>2022</td><td>312437</td></tr><tr><td>2023</td><td>396543</td></tr><tr><td>2024</td><td>505354</td></tr><tr><td>2025</td><td>711327</td></tr><tr><td>2026</td><td>670250</td></tr></table>
 <p>Early years are thin: there were fewer uploads before 2014, and a random sample
 rarely lands there. The left edge of every chart is noisy, and those shares are a
 rough guide, not a measurement.</p>
 
 <h2>Margin of error</h2>
-<p>The “±” column is a 95% confidence interval computed as
+<p>The “±” value is a 95% confidence interval computed as
 <code>1.96·√(p(1−p)/n)</code> over the last three years. At a 10% share and n=3000
 that is ±1.1 pp. A difference smaller than the interval is not a signal.</p>
 
@@ -45,14 +48,12 @@ that is ±1.1 pp. A difference smaller than the interval is not a signal.</p>
 <p>The “jump” column is the largest one-year rise in share. Values above 8 are dropped:
 that profile means a tag was introduced or retagged in bulk, not that tastes shifted.
 Example — <code>genitals</code>: 0.4% in 2020 and 22% in 2021, a 54-fold rise.</p>
+<p>Trend is measured from the first three-year window in which the tag reaches 0.1%
+share, so a tag that existed as a handful of posts for years before taking off is not
+credited with a thousandfold rise.</p>
 <p>Gradual changes in tagging convention slip past the filter. The fall of
 <code>human</code> mostly means people stopped listing the species, not that fewer
 humans appear in the images.</p>
-
-<p>Everything before 2011 is a single bucket marked ≤. Below roughly ID 120 000 the
-date cannot be resolved: the oldest posts were mass-retagged, so their
-<code>change</code> timestamps sit years after upload. Treat the first column as one
-baseline, not as a year to compare with its neighbours.</p>
 
 <h2>Aliases</h2>
 <p>Duplicate spellings (<code>hi_res</code> / <code>highres</code>,

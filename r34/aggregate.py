@@ -3,8 +3,8 @@ import argparse, json, math, sqlite3
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from aliasing import load_raw, resolve
-from curve import Curve
+from .aliasing import load_raw, resolve
+from .curve import Curve
 
 AI_TAG = "ai_generated"
 ALL_TYPES = "general,copyright,character,artist,metadata"

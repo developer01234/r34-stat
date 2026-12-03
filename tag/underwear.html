@@ -12,27 +12,46 @@
  td,th{padding:2px 10px;text-align:left;font-weight:400;border-bottom:1px solid #222}
  .k{color:#888} footer{color:#777;font-size:12px;margin-top:28px;line-height:1.6}
  button{background:#1b1b1b;color:#ddd;border:1px solid #444;padding:2px 6px}
+ svg{cursor:crosshair}
 </style></head><body>
 <p><a href="../" data-i18n="dash">← dashboard</a>
  <a href="./" data-i18n="back">← all tags</a>
  <button onclick="setLang(localStorage.lang==='en'?'ru':'en')">EN / RU</button></p>
 <h1>underwear</h1>
 <p class="type"><span data-i18n="type">type</span>: general</p>
-<svg viewBox="0 0 700 150" width="100%" style="max-width:700px"><polyline points="14.0,73.5 56.0,66.0 98.0,78.9 140.0,64.0 182.0,14.0 224.0,29.7 266.0,30.9 308.0,33.2 350.0,45.4 392.0,62.6 434.0,65.4 476.0,62.4 518.0,67.2 560.0,71.4 602.0,78.3 644.0,69.4 686.0,50.0" fill="none" stroke="#6aa8e8" stroke-width="2"/><circle cx="182.0" cy="14.0" r="3" fill="#fff"/><text x="14" y="148" fill="#666" font-size="10" text-anchor="middle">≤2010</text><text x="350" y="148" fill="#666" font-size="10" text-anchor="middle">2018</text><text x="686" y="148" fill="#666" font-size="10" text-anchor="middle">2026</text></svg>
+<svg id="sp" data-vals='[5.918, 3.989, 3.253, 4.101, 6.953, 6.06, 5.991, 5.856, 5.164, 4.185, 4.021, 4.197, 3.923, 3.681, 3.29, 3.795, 4.903]' data-years='["\u22642010", "2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"]' viewBox="0 0 700 150" width="100%" style="max-width:700px"><line id="vl" x1="0" y1="0" x2="0" y2="150" stroke="#555" stroke-dasharray="3 3" style="display:none"/><polyline points="14.0,32.2 56.0,66.0 98.0,78.9 140.0,64.0 182.0,14.0 224.0,29.7 266.0,30.9 308.0,33.2 350.0,45.4 392.0,62.6 434.0,65.4 476.0,62.4 518.0,67.2 560.0,71.4 602.0,78.3 644.0,69.4 686.0,50.0" fill="none" stroke="#6aa8e8" stroke-width="2"/><circle cx="182.0" cy="14.0" r="3" fill="#fff"/><text x="14" y="148" fill="#666" font-size="10" text-anchor="middle">≤2010</text><text x="350" y="148" fill="#666" font-size="10" text-anchor="middle">2018</text><text x="686" y="148" fill="#666" font-size="10" text-anchor="middle">2026</text></svg>
+<p class="k" id="rd"> </p>
 <p><span class="k" data-i18n="peak">peak</span>: 6.95% 2014 &nbsp;
 <span class="k" data-i18n="now">now</span>: 4.90% &nbsp;
-<span class="k" data-i18n="trend">trend</span>: 1.1× &nbsp;
-<span class="k" data-i18n="aish">AI</span>: 19.0%
+<span class="k" data-i18n="trend">trend</span>: 0.91× &nbsp;
+<span class="k" data-i18n="aish">AI</span>: 18.4%
 <svg width="120" height="7" style="vertical-align:middle">
 <rect width="120" height="7" fill="#222"/>
-<rect width="23" height="7" fill="#888"/>
+<rect width="22" height="7" fill="#888"/>
 </svg> &nbsp;
 <span class="k" data-i18n="pm">±</span>: <0.1</p>
-<table><tr><th data-i18n="year">year</th><th>%</th><th>n</th></tr><tr><td>≤2010</td><td>3.56%</td><td>0</td></tr><tr><td>2011</td><td>3.99%</td><td>118665</td></tr><tr><td>2012</td><td>3.25%</td><td>88628</td></tr><tr><td>2013</td><td>4.10%</td><td>93682</td></tr><tr><td>2014</td><td>6.95%</td><td>66604</td></tr><tr><td>2015</td><td>6.06%</td><td>84536</td></tr><tr><td>2016</td><td>5.99%</td><td>118463</td></tr><tr><td>2017</td><td>5.86%</td><td>83243</td></tr><tr><td>2018</td><td>5.16%</td><td>111445</td></tr><tr><td>2019</td><td>4.18%</td><td>138651</td></tr><tr><td>2020</td><td>4.02%</td><td>210512</td></tr><tr><td>2021</td><td>4.20%</td><td>285209</td></tr><tr><td>2022</td><td>3.92%</td><td>312437</td></tr><tr><td>2023</td><td>3.68%</td><td>396543</td></tr><tr><td>2024</td><td>3.29%</td><td>505354</td></tr><tr><td>2025</td><td>3.79%</td><td>711327</td></tr><tr><td>2026</td><td>4.90%</td><td>670250</td></tr></table>
+<table><tr><th data-i18n="year">year</th><th>%</th><th>n</th></tr><tr><td>≤2010</td><td>5.92%</td><td>181097</td></tr><tr><td>2011</td><td>3.99%</td><td>118665</td></tr><tr><td>2012</td><td>3.25%</td><td>88628</td></tr><tr><td>2013</td><td>4.10%</td><td>93682</td></tr><tr><td>2014</td><td>6.95%</td><td>66604</td></tr><tr><td>2015</td><td>6.06%</td><td>84536</td></tr><tr><td>2016</td><td>5.99%</td><td>118463</td></tr><tr><td>2017</td><td>5.86%</td><td>83243</td></tr><tr><td>2018</td><td>5.16%</td><td>111445</td></tr><tr><td>2019</td><td>4.18%</td><td>138651</td></tr><tr><td>2020</td><td>4.02%</td><td>210512</td></tr><tr><td>2021</td><td>4.20%</td><td>285209</td></tr><tr><td>2022</td><td>3.92%</td><td>312437</td></tr><tr><td>2023</td><td>3.68%</td><td>396543</td></tr><tr><td>2024</td><td>3.29%</td><td>505354</td></tr><tr><td>2025</td><td>3.79%</td><td>711327</td></tr><tr><td>2026</td><td>4.90%</td><td>670250</td></tr></table>
 <p><span class="k" data-i18n="related">related</span>:</p>
-<p><span class="k">franchises</span>: <a href="kantai_collection.html">kantai_collection</a> <a href="taimanin_asagi_battle_arena.html">taimanin_asagi_battle_arena</a> <a href="taimanin_series.html">taimanin_(series)</a> <a href="taimanin_asagi.html">taimanin_asagi</a></p><p><span class="k">similar</span>: <a href="tears.html">tears</a> <a href="lying.html">lying</a> <a href="pussy_juice.html">pussy_juice</a> <a href="elbow_gloves.html">elbow_gloves</a> <a href="corset.html">corset</a> <a href="all_fours.html">all_fours</a></p><p><span class="k">characters</span>: <a href="mega_evolution.html">mega_evolution</a> <a href="shadow_the_hedgehog.html">shadow_the_hedgehog</a> <a href="leafeon.html">leafeon</a> <a href="goodra.html">goodra</a></p><p><span class="k">artists</span>: <a href="aka6.html">aka6</a> <a href="jerseydevil.html">jerseydevil</a> <a href="blackjr.html">blackjr</a> <a href="sparrow_artist.html">sparrow_(artist)</a></p><p><span class="k">related meta</span>: <a href="mosaic_censoring.html">mosaic_censoring</a> <a href="dutch_angle.html">dutch_angle</a> <a href="gif.html">gif</a> <a href="official_art.html">official_art</a></p><p><a href="../general/index.html">all similar</a></p>
+<p><span class="k">similar</span>: <a href="tears.html">tears</a> <a href="shirt_lift.html">shirt_lift</a> <a href="spread_pussy.html">spread_pussy</a> <a href="skirt.html">skirt</a> <a href="ribbon.html">ribbon</a> <a href="panties.html">panties</a></p><p><span class="k">related meta</span>: <a href="mosaic_censoring.html">mosaic_censoring</a> <a href="dutch_angle.html">dutch_angle</a> <a href="comic.html">comic</a> <a href="official_art.html">official_art</a></p><p><span class="k">franchises</span>: <a href="taimanin_asagi_battle_arena.html">taimanin_asagi_battle_arena</a> <a href="kantai_collection.html">kantai_collection</a> <a href="taimanin_series.html">taimanin_(series)</a> <a href="taimanin_asagi.html">taimanin_asagi</a></p><p><span class="k">characters</span>: <a href="shadow_the_hedgehog.html">shadow_the_hedgehog</a> <a href="pikachu.html">pikachu</a> <a href="mega_evolution.html">mega_evolution</a> <a href="character_request.html">character_request</a></p><p><span class="k">artists</span>: <a href="blackjr.html">blackjr</a> <a href="sparrow_artist.html">sparrow_(artist)</a> <a href="aka6.html">aka6</a> <a href="jerseydevil.html">jerseydevil</a></p><p><a href="../general/index.html">all similar</a></p>
 <p><span class="k" data-i18n="badge">badge</span>:
 <code>&lt;img src="https://developer01234.github.io/r34-stat/badge/underwear.svg"&gt;</code></p>
 <p class="k" data-i18n="ainote">AI share</p>
 <footer data-i18n="foot"> </footer>
+<script>
+const sp=document.getElementById('sp'), rd=document.getElementById('rd'),
+      vl=document.getElementById('vl');
+if(sp){
+  const v=JSON.parse(sp.dataset.vals), yr=JSON.parse(sp.dataset.years);
+  const pad=14, w=700, step=(w-2*pad)/Math.max(1,v.length-1);
+  sp.addEventListener('mousemove',e=>{
+    const r=sp.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width*w;
+    const i=Math.max(0,Math.min(v.length-1,Math.round((x-pad)/step)));
+    vl.setAttribute('x1',pad+i*step); vl.setAttribute('x2',pad+i*step);
+    vl.style.display='block';
+    rd.textContent=`${yr[i]}: ${v[i].toFixed(2)}%`;
+  });
+  sp.addEventListener('mouseleave',()=>{vl.style.display='none';rd.textContent=' ';});
+}
+</script>
 </body></html>

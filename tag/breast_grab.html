@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>breast_grab — popularity by year | r34 tag trends</title>
-<meta name="description" content="breast_grab on rule34.xxx: share of posts by year, peak 3.85% in 2014, now 1.17%.">
+<meta name="description" content="breast_grab on rule34.xxx: share of posts by year, peak 3.82% in 2014, now 1.15%.">
 <link rel="canonical" href="https://developer01234.github.io/r34-stat/tag/breast_grab.html">
 <script src="../i18n.js"></script>
 <style>
@@ -12,27 +12,46 @@
  td,th{padding:2px 10px;text-align:left;font-weight:400;border-bottom:1px solid #222}
  .k{color:#888} footer{color:#777;font-size:12px;margin-top:28px;line-height:1.6}
  button{background:#1b1b1b;color:#ddd;border:1px solid #444;padding:2px 6px}
+ svg{cursor:crosshair}
 </style></head><body>
 <p><a href="../" data-i18n="dash">← dashboard</a>
  <a href="./" data-i18n="back">← all tags</a>
  <button onclick="setLang(localStorage.lang==='en'?'ru':'en')">EN / RU</button></p>
 <h1>breast_grab</h1>
 <p class="type"><span data-i18n="type">type</span>: general</p>
-<svg viewBox="0 0 700 150" width="100%" style="max-width:700px"><polyline points="14.0,87.4 56.0,63.8 98.0,65.3 140.0,54.8 182.0,14.0 224.0,45.5 266.0,41.4 308.0,65.5 350.0,63.1 392.0,61.9 434.0,62.0 476.0,63.1 518.0,73.2 560.0,86.9 602.0,93.7 644.0,97.1 686.0,99.0" fill="none" stroke="#6aa8e8" stroke-width="2"/><circle cx="182.0" cy="14.0" r="3" fill="#fff"/><text x="14" y="148" fill="#666" font-size="10" text-anchor="middle">≤2010</text><text x="350" y="148" fill="#666" font-size="10" text-anchor="middle">2018</text><text x="686" y="148" fill="#666" font-size="10" text-anchor="middle">2026</text></svg>
-<p><span class="k" data-i18n="peak">peak</span>: 3.85% 2014 &nbsp;
-<span class="k" data-i18n="now">now</span>: 1.17% &nbsp;
-<span class="k" data-i18n="trend">trend</span>: 0.6× &nbsp;
-<span class="k" data-i18n="aish">AI</span>: 13.5%
+<svg id="sp" data-vals='[2.538, 2.258, 2.212, 2.514, 3.824, 2.834, 2.965, 2.203, 2.27, 2.318, 2.313, 2.279, 1.958, 1.534, 1.318, 1.212, 1.15]' data-years='["\u22642010", "2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"]' viewBox="0 0 700 150" width="100%" style="max-width:700px"><line id="vl" x1="0" y1="0" x2="0" y2="150" stroke="#555" stroke-dasharray="3 3" style="display:none"/><polyline points="14.0,55.0 56.0,64.0 98.0,65.4 140.0,55.8 182.0,14.0 224.0,45.6 266.0,41.4 308.0,65.7 350.0,63.6 392.0,62.0 434.0,62.2 476.0,63.3 518.0,73.5 560.0,87.0 602.0,94.0 644.0,97.3 686.0,99.3" fill="none" stroke="#6aa8e8" stroke-width="2"/><circle cx="182.0" cy="14.0" r="3" fill="#fff"/><text x="14" y="148" fill="#666" font-size="10" text-anchor="middle">≤2010</text><text x="350" y="148" fill="#666" font-size="10" text-anchor="middle">2018</text><text x="686" y="148" fill="#666" font-size="10" text-anchor="middle">2026</text></svg>
+<p class="k" id="rd"> </p>
+<p><span class="k" data-i18n="peak">peak</span>: 3.82% 2014 &nbsp;
+<span class="k" data-i18n="now">now</span>: 1.15% &nbsp;
+<span class="k" data-i18n="trend">trend</span>: 0.53× &nbsp;
+<span class="k" data-i18n="aish">AI</span>: 13.0%
 <svg width="120" height="7" style="vertical-align:middle">
 <rect width="120" height="7" fill="#222"/>
 <rect width="16" height="7" fill="#888"/>
 </svg> &nbsp;
 <span class="k" data-i18n="pm">±</span>: <0.1</p>
-<table><tr><th data-i18n="year">year</th><th>%</th><th>n</th></tr><tr><td>≤2010</td><td>1.53%</td><td>0</td></tr><tr><td>2011</td><td>2.28%</td><td>118665</td></tr><tr><td>2012</td><td>2.23%</td><td>88628</td></tr><tr><td>2013</td><td>2.56%</td><td>93682</td></tr><tr><td>2014</td><td>3.85%</td><td>66604</td></tr><tr><td>2015</td><td>2.85%</td><td>84536</td></tr><tr><td>2016</td><td>2.98%</td><td>118463</td></tr><tr><td>2017</td><td>2.22%</td><td>83243</td></tr><tr><td>2018</td><td>2.30%</td><td>111445</td></tr><tr><td>2019</td><td>2.33%</td><td>138651</td></tr><tr><td>2020</td><td>2.33%</td><td>210512</td></tr><tr><td>2021</td><td>2.30%</td><td>285209</td></tr><tr><td>2022</td><td>1.98%</td><td>312437</td></tr><tr><td>2023</td><td>1.55%</td><td>396543</td></tr><tr><td>2024</td><td>1.33%</td><td>505354</td></tr><tr><td>2025</td><td>1.22%</td><td>711327</td></tr><tr><td>2026</td><td>1.17%</td><td>670250</td></tr></table>
+<table><tr><th data-i18n="year">year</th><th>%</th><th>n</th></tr><tr><td>≤2010</td><td>2.54%</td><td>181097</td></tr><tr><td>2011</td><td>2.26%</td><td>118665</td></tr><tr><td>2012</td><td>2.21%</td><td>88628</td></tr><tr><td>2013</td><td>2.51%</td><td>93682</td></tr><tr><td>2014</td><td>3.82%</td><td>66604</td></tr><tr><td>2015</td><td>2.83%</td><td>84536</td></tr><tr><td>2016</td><td>2.96%</td><td>118463</td></tr><tr><td>2017</td><td>2.20%</td><td>83243</td></tr><tr><td>2018</td><td>2.27%</td><td>111445</td></tr><tr><td>2019</td><td>2.32%</td><td>138651</td></tr><tr><td>2020</td><td>2.31%</td><td>210512</td></tr><tr><td>2021</td><td>2.28%</td><td>285209</td></tr><tr><td>2022</td><td>1.96%</td><td>312437</td></tr><tr><td>2023</td><td>1.53%</td><td>396543</td></tr><tr><td>2024</td><td>1.32%</td><td>505354</td></tr><tr><td>2025</td><td>1.21%</td><td>711327</td></tr><tr><td>2026</td><td>1.15%</td><td>670250</td></tr></table>
 <p><span class="k" data-i18n="related">related</span>:</p>
-<p><span class="k">similar</span>: <a href="closed_eyes.html">closed_eyes</a> <a href="white_legwear.html">white_legwear</a> <a href="fingering.html">fingering</a> <a href="breast_squeeze.html">breast_squeeze</a> <a href="skirt_lift.html">skirt_lift</a> <a href="anal_beads.html">anal_beads</a></p><p><span class="k">characters</span>: <a href="blaziken.html">blaziken</a> <a href="character_request.html">character_request</a> <a href="charizard.html">charizard</a> <a href="princess_celestia_mlp.html">princess_celestia_(mlp)</a></p><p><span class="k">artists</span>: <a href="slugbox.html">slugbox</a> <a href="sparrow_artist.html">sparrow_(artist)</a> <a href="legoman.html">legoman</a> <a href="avante92.html">avante92</a></p><p><span class="k">franchises</span>: <a href="kantai_collection.html">kantai_collection</a> <a href="lilith_soft.html">lilith-soft</a> <a href="copyright_request.html">copyright_request</a> <a href="tecmo.html">tecmo</a></p><p><span class="k">related meta</span>: <a href="gif.html">gif</a> <a href="humanized.html">humanized</a> <a href="screencap.html">screencap</a> <a href="game_cg.html">game_cg</a></p><p><a href="../general/index.html">all similar</a></p>
+<p><span class="k">similar</span>: <a href="white_legwear.html">white_legwear</a> <a href="closed_eyes.html">closed_eyes</a> <a href="fingering.html">fingering</a> <a href="multiple_girls.html">multiple_girls</a> <a href="bondage.html">bondage</a> <a href="breast_squeeze.html">breast_squeeze</a></p><p><span class="k">characters</span>: <a href="blaziken.html">blaziken</a> <a href="character_request.html">character_request</a> <a href="pikachu.html">pikachu</a> <a href="charizard.html">charizard</a></p><p><span class="k">artists</span>: <a href="sparrow_artist.html">sparrow_(artist)</a> <a href="legoman.html">legoman</a> <a href="slugbox.html">slugbox</a> <a href="kevinsano.html">kevinsano</a></p><p><span class="k">franchises</span>: <a href="tecmo.html">tecmo</a> <a href="lilith_soft.html">lilith-soft</a> <a href="kantai_collection.html">kantai_collection</a> <a href="teenage_mutant_ninja_turtles.html">teenage_mutant_ninja_turtles</a></p><p><span class="k">related meta</span>: <a href="translation_request.html">translation_request</a> <a href="screencap.html">screencap</a> <a href="game_cg.html">game_cg</a> <a href="gif.html">gif</a></p><p><a href="../general/index.html">all similar</a></p>
 <p><span class="k" data-i18n="badge">badge</span>:
 <code>&lt;img src="https://developer01234.github.io/r34-stat/badge/breast_grab.svg"&gt;</code></p>
 <p class="k" data-i18n="ainote">AI share</p>
 <footer data-i18n="foot"> </footer>
+<script>
+const sp=document.getElementById('sp'), rd=document.getElementById('rd'),
+      vl=document.getElementById('vl');
+if(sp){
+  const v=JSON.parse(sp.dataset.vals), yr=JSON.parse(sp.dataset.years);
+  const pad=14, w=700, step=(w-2*pad)/Math.max(1,v.length-1);
+  sp.addEventListener('mousemove',e=>{
+    const r=sp.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width*w;
+    const i=Math.max(0,Math.min(v.length-1,Math.round((x-pad)/step)));
+    vl.setAttribute('x1',pad+i*step); vl.setAttribute('x2',pad+i*step);
+    vl.style.display='block';
+    rd.textContent=`${yr[i]}: ${v[i].toFixed(2)}%`;
+  });
+  sp.addEventListener('mouseleave',()=>{vl.style.display='none';rd.textContent=' ';});
+}
+</script>
 </body></html>

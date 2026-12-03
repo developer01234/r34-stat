@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>snk — popularity by year | r34 tag trends</title>
-<meta name="description" content="snk on rule34.xxx: share of posts by year, peak 1.45% in 2010, now 0.12%.">
+<meta name="description" content="snk on rule34.xxx: share of posts by year, peak 1.29% in 2010, now 0.12%.">
 <link rel="canonical" href="https://developer01234.github.io/r34-stat/tag/snk.html">
 <script src="../i18n.js"></script>
 <style>
@@ -12,27 +12,46 @@
  td,th{padding:2px 10px;text-align:left;font-weight:400;border-bottom:1px solid #222}
  .k{color:#888} footer{color:#777;font-size:12px;margin-top:28px;line-height:1.6}
  button{background:#1b1b1b;color:#ddd;border:1px solid #444;padding:2px 6px}
+ svg{cursor:crosshair}
 </style></head><body>
 <p><a href="../" data-i18n="dash">← dashboard</a>
  <a href="./" data-i18n="back">← all tags</a>
  <button onclick="setLang(localStorage.lang==='en'?'ru':'en')">EN / RU</button></p>
 <h1>snk</h1>
 <p class="type"><span data-i18n="type">type</span>: copyright</p>
-<svg viewBox="0 0 700 150" width="100%" style="max-width:700px"><polyline points="14.0,14.0 56.0,112.6 98.0,94.8 140.0,125.0 182.0,125.3 224.0,125.2 266.0,129.3 308.0,128.7 350.0,118.8 392.0,114.8 434.0,122.7 476.0,113.5 518.0,114.4 560.0,123.8 602.0,121.9 644.0,119.5 686.0,125.6" fill="none" stroke="#e87bb0" stroke-width="2"/><circle cx="14.0" cy="14.0" r="3" fill="#fff"/><text x="14" y="148" fill="#666" font-size="10" text-anchor="middle">≤2010</text><text x="350" y="148" fill="#666" font-size="10" text-anchor="middle">2018</text><text x="686" y="148" fill="#666" font-size="10" text-anchor="middle">2026</text></svg>
-<p><span class="k" data-i18n="peak">peak</span>: 1.45% 2010 &nbsp;
+<svg id="sp" data-vals='[1.292, 0.279, 0.491, 0.131, 0.128, 0.129, 0.079, 0.086, 0.205, 0.252, 0.158, 0.268, 0.258, 0.145, 0.168, 0.197, 0.124]' data-years='["\u22642010", "2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"]' viewBox="0 0 700 150" width="100%" style="max-width:700px"><line id="vl" x1="0" y1="0" x2="0" y2="150" stroke="#555" stroke-dasharray="3 3" style="display:none"/><polyline points="14.0,14.0 56.0,109.7 98.0,89.7 140.0,123.6 182.0,124.0 224.0,123.8 266.0,128.5 308.0,127.8 350.0,116.7 392.0,112.2 434.0,121.1 476.0,110.7 518.0,111.7 560.0,122.3 602.0,120.1 644.0,117.4 686.0,124.3" fill="none" stroke="#e87bb0" stroke-width="2"/><circle cx="14.0" cy="14.0" r="3" fill="#fff"/><text x="14" y="148" fill="#666" font-size="10" text-anchor="middle">≤2010</text><text x="350" y="148" fill="#666" font-size="10" text-anchor="middle">2018</text><text x="686" y="148" fill="#666" font-size="10" text-anchor="middle">2026</text></svg>
+<p class="k" id="rd"> </p>
+<p><span class="k" data-i18n="peak">peak</span>: 1.29% 2010 &nbsp;
 <span class="k" data-i18n="now">now</span>: 0.12% &nbsp;
-<span class="k" data-i18n="trend">trend</span>: 0.2× &nbsp;
-<span class="k" data-i18n="aish">AI</span>: 11.8%
+<span class="k" data-i18n="trend">trend</span>: 0.24× &nbsp;
+<span class="k" data-i18n="aish">AI</span>: 11.5%
 <svg width="120" height="7" style="vertical-align:middle">
 <rect width="120" height="7" fill="#222"/>
 <rect width="14" height="7" fill="#888"/>
 </svg> &nbsp;
 <span class="k" data-i18n="pm">±</span>: <0.1</p>
-<table><tr><th data-i18n="year">year</th><th>%</th><th>n</th></tr><tr><td>≤2010</td><td>1.45%</td><td>0</td></tr><tr><td>2011</td><td>0.28%</td><td>118665</td></tr><tr><td>2012</td><td>0.49%</td><td>88628</td></tr><tr><td>2013</td><td>0.13%</td><td>93682</td></tr><tr><td>2014</td><td>0.13%</td><td>66604</td></tr><tr><td>2015</td><td>0.13%</td><td>84536</td></tr><tr><td>2016</td><td>0.08%</td><td>118463</td></tr><tr><td>2017</td><td>0.09%</td><td>83243</td></tr><tr><td>2018</td><td>0.20%</td><td>111445</td></tr><tr><td>2019</td><td>0.25%</td><td>138651</td></tr><tr><td>2020</td><td>0.16%</td><td>210512</td></tr><tr><td>2021</td><td>0.27%</td><td>285209</td></tr><tr><td>2022</td><td>0.26%</td><td>312437</td></tr><tr><td>2023</td><td>0.14%</td><td>396543</td></tr><tr><td>2024</td><td>0.17%</td><td>505354</td></tr><tr><td>2025</td><td>0.20%</td><td>711327</td></tr><tr><td>2026</td><td>0.12%</td><td>670250</td></tr></table>
+<table><tr><th data-i18n="year">year</th><th>%</th><th>n</th></tr><tr><td>≤2010</td><td>1.29%</td><td>181097</td></tr><tr><td>2011</td><td>0.28%</td><td>118665</td></tr><tr><td>2012</td><td>0.49%</td><td>88628</td></tr><tr><td>2013</td><td>0.13%</td><td>93682</td></tr><tr><td>2014</td><td>0.13%</td><td>66604</td></tr><tr><td>2015</td><td>0.13%</td><td>84536</td></tr><tr><td>2016</td><td>0.08%</td><td>118463</td></tr><tr><td>2017</td><td>0.09%</td><td>83243</td></tr><tr><td>2018</td><td>0.20%</td><td>111445</td></tr><tr><td>2019</td><td>0.25%</td><td>138651</td></tr><tr><td>2020</td><td>0.16%</td><td>210512</td></tr><tr><td>2021</td><td>0.27%</td><td>285209</td></tr><tr><td>2022</td><td>0.26%</td><td>312437</td></tr><tr><td>2023</td><td>0.14%</td><td>396543</td></tr><tr><td>2024</td><td>0.17%</td><td>505354</td></tr><tr><td>2025</td><td>0.20%</td><td>711327</td></tr><tr><td>2026</td><td>0.12%</td><td>670250</td></tr></table>
 <p><span class="k" data-i18n="related">related</span>:</p>
-<p><span class="k">franchises</span>: <a href="tomb_raider_classic.html">tomb_raider_(classic)</a> <a href="tengen_toppa_gurren_lagann.html">tengen_toppa_gurren_lagann</a> <a href="final_fantasy.html">final_fantasy</a> <a href="dc.html">dc</a> <a href="who_framed_roger_rabbit.html">who_framed_roger_rabbit</a> <a href="kirby_series.html">kirby_(series)</a></p><p><span class="k">characters</span>: <a href="lara_croft_classic.html">lara_croft_(classic)</a> <a href="rei_ayanami.html">rei_ayanami</a> <a href="yoko_littner.html">yoko_littner</a> <a href="she_hulk.html">she-hulk</a></p><p><span class="k">artists</span>: <a href="oreteki.html">oreteki</a> <a href="rob_durham.html">rob_durham</a> <a href="don_bluth.html">don_bluth</a> <a href="zone.html">zone</a></p><p><span class="k">similar</span>: <a href="straight_hair.html">straight_hair</a> <a href="human_only.html">human_only</a> <a href="open_eyes.html">open_eyes</a> <a href="human.html">human</a></p><p><span class="k">related meta</span>: <a href="lowres.html">lowres</a> <a href="tagme.html">tagme</a> <a href="side_view.html">side_view</a> <a href="what.html">what</a></p><p><a href="../copyright/index.html">all franchises</a></p>
+<p><span class="k">franchises</span>: <a href="tengen_toppa_gurren_lagann.html">tengen_toppa_gurren_lagann</a> <a href="tomb_raider_classic.html">tomb_raider_(classic)</a> <a href="final_fantasy.html">final_fantasy</a> <a href="neon_genesis_evangelion.html">neon_genesis_evangelion</a> <a href="who_framed_roger_rabbit.html">who_framed_roger_rabbit</a> <a href="code_geass.html">code_geass</a></p><p><span class="k">characters</span>: <a href="lara_croft_classic.html">lara_croft_(classic)</a> <a href="yoko_littner.html">yoko_littner</a> <a href="rei_ayanami.html">rei_ayanami</a> <a href="asuka_langley_sohryu.html">asuka_langley_sohryu</a></p><p><span class="k">artists</span>: <a href="oreteki.html">oreteki</a> <a href="rob_durham.html">rob_durham</a> <a href="mogudan.html">mogudan</a> <a href="don_bluth.html">don_bluth</a></p><p><span class="k">related meta</span>: <a href="lowres.html">lowres</a> <a href="what.html">what</a> <a href="color.html">color</a> <a href="tagme.html">tagme</a></p><p><span class="k">similar</span>: <a href="straight_hair.html">straight_hair</a> <a href="pubic_hair.html">pubic_hair</a> <a href="human_only.html">human_only</a> <a href="flat_chest.html">flat_chest</a></p><p><a href="../copyright/index.html">all franchises</a></p>
 <p><span class="k" data-i18n="badge">badge</span>:
 <code>&lt;img src="https://developer01234.github.io/r34-stat/badge/snk.svg"&gt;</code></p>
 <p class="k" data-i18n="ainote">AI share</p>
 <footer data-i18n="foot"> </footer>
+<script>
+const sp=document.getElementById('sp'), rd=document.getElementById('rd'),
+      vl=document.getElementById('vl');
+if(sp){
+  const v=JSON.parse(sp.dataset.vals), yr=JSON.parse(sp.dataset.years);
+  const pad=14, w=700, step=(w-2*pad)/Math.max(1,v.length-1);
+  sp.addEventListener('mousemove',e=>{
+    const r=sp.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width*w;
+    const i=Math.max(0,Math.min(v.length-1,Math.round((x-pad)/step)));
+    vl.setAttribute('x1',pad+i*step); vl.setAttribute('x2',pad+i*step);
+    vl.style.display='block';
+    rd.textContent=`${yr[i]}: ${v[i].toFixed(2)}%`;
+  });
+  sp.addEventListener('mouseleave',()=>{vl.style.display='none';rd.textContent=' ';});
+}
+</script>
 </body></html>
